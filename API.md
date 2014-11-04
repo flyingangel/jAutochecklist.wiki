@@ -1,0 +1,332 @@
+##Options
+There are 2 ways to configure jAutochecklist options :
+
+#####Via Javascript
+By passing an JSON object to the parameter when initialize.
+
+```javascript
+$('.list').jAutochecklist({
+	'width': 200,
+    'multiple': true,
+    ...
+});
+```
+
+#####Via data-attribute
+Data attributes can be used for quick configuration and override the javascript configuration.
+
+```html
+<select data-json='{"width":300}' multiple></select>
+```
+
+
+----------
+
+
+Here is a complete list of options :
+
+###absolutePosition
+Convert the list into absolute position list to prevent it from being hidden when the size of the container is limited (such as inside an popup).
+
+* Type: `boolean`
+* Default: `false`
+
+
+###accentInsensitive
+Make word search accent insensitive.
+
+* Type: `boolean`
+* Default: `true`
+
+###allowDeselectSingleList
+Whether to allow deselecting an item or not when the list is a single select list.
+
+* Type: `boolean`
+* Default: `true`
+
+###alphabetical
+Order the list items alphabetically.
+
+* Type: `boolean`
+* Default: `false`
+
+###animation
+Show the list and popup with animation.
+
+* Type: `boolean`
+* Default: `true`
+
+###arrow
+Show / hide the arrow.
+
+* Type: `boolean`
+* Default: `true`
+
+###chainable
+Enable list chaining. All lists that matched this selector will be chained together.
+
+* Type: `selector`
+* Default: `null`
+* Example: `.chained-list`
+
+###chainableSource
+The data source of the following chainable list will be returned by this function. This function is triggered everytime the current list is updated.
+
+ * Type: `function`
+ * Default: `null`
+ * Prototype: `function(obj, values, nextObj){}`
+ 
+| Variable | Type | Description |
+| -------- | ---- | ----------- |
+| obj | Object | The current list object |
+| values | String/String[] |  The value or array of values of the current list (depends whether the list is multiple or not) |
+| nextObj| Object | The following list object |
+
+
+* Example
+
+```javascript
+chainableSource: function(obj, values, nextObj) {
+	//do some filter with "values"
+	return someValues;
+
+	//if you use ajax to get data, you should instead call for
+	nextObj("buildFromJSON", jsonData);
+}
+```
+
+
+###checkbox
+Show / hide checkboxes.
+
+* Type: `boolean`
+* Default: `false`
+
+###defaultFallbackValue
+The default fallback value.
+
+We use fallback value if we want to make sure the existence of some variable instead of the emptiness when the list is empty.
+
+In HTML this can be translate as the following (as example) :
+
+```html
+	<input type="hidden" name="toto" value="" />
+	<input type="checkbox" name="toto" value="somevalue" />
+```
+
+So when submit the form, `$_POST["toto"]` always contains something even if the checkbox is not checked.
+
+* Type: `string`
+* Default: `''`
+
+###dynamicPosition
+Support dynamic position for list at the bottom corner of the screen. List at corner left and right top is automatically adapt.
+
+* Type: `boolean`
+* Default: `false`
+
+###fallback
+Support fallback value. Empty data will be send to the server even if an item is not selected. See [defaultFallbackValue](#defaultFallbackValue)
+
+* Type: `boolean`
+* Default: `false`
+
+###firstItemSelectAll
+Set the **first item** as select all item.
+
+* Type: `boolean`
+* Default: `false`
+
+###inline
+Using inline style. It can also be enabled by adding the class `inline-style`.
+
+* Type: `boolean`
+* Default: `false`
+
+###labelStyle
+Using label style. It can also be enabled by adding the class `label-style`.
+
+* Type: `boolean`
+* Default: `false`
+
+###listWidth
+The size of the list (the one which is opened). If set to null, the list will have the same size as the list box.
+
+* Type: `int`
+* Default: `null`
+* Example: `200`
+
+###listMaxHeight
+The max height of the list (the one which is opened). If set to null, the maxHeight defined by the CSS is used.
+
+* Type: `int`
+* Default: `null`
+* Example: `500`
+
+###maxSelected
+Number of maximum selected item allowed.
+
+* Type: `int`
+* Default: `null`
+
+###multiple
+Render a list single or multiple. Set the type programmatically, otherwise the plugin will search for the existence of the variable `multiple`
+
+* Type: `boolean`
+* Default: `true`
+
+###openOnHover
+Open the list on mouse over (as well as for closing).
+
+* Type: `boolean`
+* Default: `false`
+
+###rtl
+Enable right-to-left text support.
+
+* Type: `boolean`
+* Default: `false`
+
+###showValue
+Show item values instead of its text.
+
+* Type: `boolean`
+* Default: `false`
+
+###theme
+Use a theme. First you need to add a line in `theme.css`
+
+`@import url(theme/custom.css)`
+
+Then create a CSS file in the folder `/css/theme/`. You can inpired from the given bootstrap CSS to create your own custom theme.
+All themes are deactivated by default for performance reason. You need to activate only the one you need.
+
+* Type: `string`
+* Default: `null`
+* Example: `bootstrap`
+
+###uniqueValue
+Item with the same text cannot be selected more than one. Note that the value depends on the [showValue](#showValue) setting.
+
+* Type: `boolean`
+* Default: `false`
+
+###updateOriginal
+Whether to update the original list or not when the rendered list changes.
+
+* Type: `boolean`
+* Default: `false`
+
+###width
+Width of the list box.
+
+* Type: `int`
+* Default: `200`
+
+###popup
+Show / hide popup.
+
+* Type: `boolean`
+* Default: `true`
+
+###popupLogoAsValue
+Show logo instead of item value/text. The logo of an item is defined by an image with `.logo` class inside that item.
+
+* Type: `boolean`
+* Default: `false`
+
+###popupGroupValue
+Whether to group items with the same value/text or not. The value depends on the [showValue](#showValue) setting.
+
+* Type: `boolean`
+* Default: `false`
+
+###popupMaxItem
+Maximum number of items on popup.
+
+* Type: `int`
+* Default: `10`
+
+###popupSizeDelta
+The width of the popup will be added by this value.
+
+* Type: `int`
+* Default: `100`
+
+###textAllSelected
+Text when all items are selected.
+
+* Type: `string`
+* Default: `All`
+
+###textCloseMatch
+Text when found a close match, `{0}` will be replaced by a word.
+
+* Type: `string`
+* Default: `Did you mean "{0}" ?`
+
+###textEmpty
+The default text when the list is empty.
+
+* Type: `string`
+* Default: `Please select...`
+
+###textMoreItem
+Text on popup when there are too much items. `{0}` will be replaced by a number.
+
+* Type: `string`
+* Default: `and {0} more...`
+
+###textNoResult
+Text when no result found.
+
+* Type: `string`
+* Default: `No result found...`
+
+###textSearch
+Text inviting to search.
+
+* Type: `string`
+* Default: `Type something...`
+
+###collapseGroup
+Give the ability to expand / collapse a group. All items will be collapsed at initialization.
+
+* Type: `boolean`
+* Default: `false`
+
+###selectorGroup
+The class selector of a group.
+
+* Type: `string`
+* Default: `group`
+
+###selectorChild
+The class selector of a child.
+
+* Type: `string`
+* Default: `child`
+
+###groupType
+Global setting of type of the groups. The data attribute `data-groupType` can be used to set the type of each group individually The type can take the following values :
+
+| Value | Description |
+| ----- | ----------- |
+| 0 | The parent item will be selected if all of the children items are selected |
+| 1 | The parent item will be selected if at least one child item is selected |
+| 2 | The parent item and the children items are independent from each other (exclusive) |
+| 3 | A combination of type0 and type2 - The parent item acts independantly but the children will affect the parent |
+| 4 | A combination of type1 and type2 - The parent item acts independantly but the children will affect the parent |
+| 5 | The parent item will select all the children but the children will not affect the parent |
+
+
+ - Type: `int`
+ - Default: `0`
+
+##Events
+
+###onClose
+The class selector of a child.
+
+* Type: `function`
+* Default: `null`
