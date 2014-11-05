@@ -359,6 +359,88 @@ The minimum length of the word to trigger autocomplete search.
 ###menuStyle
 Menu style is to create a menu with search functionality and auto-scroll (scrollSpy). It contains the following sub-options.
 
+```javascript
+menuStyle: {
+    enable,
+    search,
+    fixedPosition,
+    fixedPositionContainer,
+    fixedPositionOffsetTop,
+    scrollSpyContainer,
+    scrollSpyAnimationDuration,
+    scrollSpyOffsetTop,
+    onScrollSpyActivate
+}
+```
+
+#####menuStyle.enable
+Programmatically enable the menu style. It can also be enabled by adding the class `menustyle-style`.
+Menu style is used to display a menu-like list.
+
+* Type: `boolean`
+* Default: `false`
+
+#####menuStyle.search
+Display the search zone.
+
+* Type: `boolean`
+* Default: `true`
+
+#####menuStyle.fixedPosition
+Use fixed position.
+
+* Type: `boolean`
+* Default: `false`
+
+#####menuStyle.fixedPositionContainer
+The element container used to compare the position of the list.
+
+* Type: `selector`
+* Default: `window`
+
+#####menuStyle.fixedPositionOffsetTop
+Offset top of a fixed positioned menu when scrolling.
+
+* Type: `int`
+* Default: `20`
+
+#####menuStyle.scrollSpyContainer
+The element which is scrolled.
+
+* Type: `selector`
+* Default: `window`
+
+#####menuStyle.scrollSpyAnimationDuration
+The duration of scrolling animation.
+
+* Type: `int`
+* Default: `500`
+
+#####menuStyle.scrollSpyOffsetTop
+Offset top from which coordinate the element is considered active.
+
+* Type: `int`
+* Default: `20`
+
+#####menuStyle.scrollSpyOffsetTop
+Item with the same text cannot be selected more than one.
+
+* Type: `int`
+* Default: `20`
+
+#####menuStyle.onScrollSpyActivate
+Event triggered when scrollspy trigger on an item. Return false prevent the item from being selected.
+
+* Type: `function`
+* Default: `null`
+* Prototype: `function(element){}`
+
+| Variable | Type | Description |
+| -------- | ---- | ----------- |
+| element | Object | The triggered list item element |
+
+
+
 
 #Events
 
