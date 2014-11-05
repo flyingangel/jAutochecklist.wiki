@@ -325,6 +325,41 @@ Global setting of type of the groups. The data attribute `data-groupType` can be
  - Type: `int`
  - Default: `0`
 
+
+###autocompleteStyle
+Autocomplete style transforms your list into an input field with word autocomplete feature. It contains the following sub-options
+
+```javascript
+autocompleteStyle: {
+	enable: false,
+	separator: ' ;.,?!;/()&<>|',
+	minLength: 3
+}
+```
+
+####autocomplete.enable
+Programmatically enable the autocomplete style. It can also be enabled by adding the class `autocomplete-style`
+
+* Type: `boolean`
+* Default: `false`
+
+####autocomplete.separator
+Trigger word search after the user type these characters.
+
+* Type: `string`
+* Default: ` ;.,?!;/()&<>|`
+
+####autocomplete.minLength
+The minimum length of the word to trigger autocomplete search.
+
+* Type: `int`
+* Default: `3`
+
+
+###menuStyle
+Menu style is to create a menu with search functionality and auto-scroll (scrollSpy). It contains the following sub-options.
+
+
 ##Events
 
 ###onClose
