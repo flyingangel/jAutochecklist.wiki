@@ -1,4 +1,4 @@
-##Options
+#Options
 There are 2 ways to configure jAutochecklist options :
 
 #####Via Javascript
@@ -360,7 +360,7 @@ The minimum length of the word to trigger autocomplete search.
 Menu style is to create a menu with search functionality and auto-scroll (scrollSpy). It contains the following sub-options.
 
 
-##Events
+#Events
 
 ###onClose
 The class selector of a child.
