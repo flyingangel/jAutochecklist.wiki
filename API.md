@@ -337,19 +337,19 @@ autocompleteStyle: {
 }
 ```
 
-####autocomplete.enable
+#####autocomplete.enable
 Programmatically enable the autocomplete style. It can also be enabled by adding the class `autocomplete-style`
 
 * Type: `boolean`
 * Default: `false`
 
-####autocomplete.separator
+#####autocomplete.separator
 Trigger word search after the user type these characters.
 
 * Type: `string`
 * Default: ` ;.,?!;/()&<>|`
 
-####autocomplete.minLength
+#####autocomplete.minLength
 The minimum length of the word to trigger autocomplete search.
 
 * Type: `int`
