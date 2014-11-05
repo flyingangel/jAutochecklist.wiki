@@ -139,12 +139,14 @@ Set the **first item** as select all item.
 
 ###inline
 Using inline style. It can also be enabled by adding the class `inline-style`.
+Inline style has the list opened by default.
 
 * Type: `boolean`
 * Default: `false`
 
 ###labelStyle
 Using label style. It can also be enabled by adding the class `label-style`.
+Label style will look just as like a simple text, but you can click on it to choose different text!
 
 * Type: `boolean`
 * Default: `false`
