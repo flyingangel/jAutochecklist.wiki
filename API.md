@@ -650,20 +650,127 @@ Event triggered when clicking on the "remove all" button. Return `false` will ig
 ***
 
 #Methods
-Syntax: `$('#list').jAutochecklist(methodName, [param1, param2, ...])`
+Syntax: `list.jAutochecklist(methodName, [param1, param2, ...])`
 
 ###buildFromJSON
+Build the list from a list of JSON data. See [JSON format](#json-format) for data structure of JSON.
+
+* Example: `list.jAutochecklist('buildFromJSON', json, showNoResult=true, isAdd=false)`
+
+| Variable | Type | Default | Description |
+| -------- | ---- | ------- | ----------- |
+| json | object[] | | An array of JSON data |
+| showNoResult | boolean | true | Show text "No result found" if nothing found |
+| isAdd | boolean | false |  If true, data will be add to the end of the list instead of replacing the current list |
 
 ###close
+Close the list.
+
+
 ###count
+Count selected item, can only count one instance.
+
+* Return: `int`
+
+
 ###deselectAll
+Deselect all items.
+
+
 ###destroy
+Destroy the list to revert back to the original list.
+
 ###disable
+Disable the list. If second parameter is set, disable only the list items that match the values.
+
+* Example: `list.jAutochecklist('disable', vals=undefined)`
+
+| Variable | Type | Default | Description |
+| -------- | ---- | ------- | ----------- |
+| vals| string[] | undefined | List of values |
+
+
 ###enable
+Enable the list. If second parameter is set, enable only the list items that match the values.
+
+* Example: `list.jAutochecklist('enable', vals=undefined)`
+
+| Variable | Type | Default | Description |
+| -------- | ---- | ------- | ----------- |
+| vals| string[] | undefined | List of values |
+
 ###get
+Get selected values, can only get value of one instance. Return a string or array of string depends on the type **multiple** of the list.
+
+* Return: `string | string[]`
+
+
 ###getAll
+Get all values (including not selected items).
+
+* Return: `string[]`
+
+
 ###getText
-###getText
+Get selected text, can only get value of one instance. Return a string or array of string depends on the type **multiple** of the list.
+
+* Return: `string | string[]`
+
+
+###open
+Open the list.
+
+###refresh
+Refresh the list in case you add/remove the list item manually using javascript.
+
+* Example: `list.jAutochecklist('refresh', totalRefresh=false)`
+
+| Variable | Type | Default | Description |
+| -------- | ---- | ------- | ----------- |
+| totalRefresh | boolean | false | If true, use the original list as reference instead of the rendered list; it's equivalent of destroying then rebuilding the list |
+
+###refreshPosition
+Use in conjunction with [absolutePosition](#absoluteposition) to refresh position of the list to prevent some visual bug. By default this refresh functionality is attached to the document when it is scrolled. By if the list is inside a popup for example or the scrolling element is not the document, then you have to manually attach a scroll event and trigger this method.
+
+###selectAll
+Select all items.
+
+
+###set
+Select a set of values.
+
+* Example: `list.jAutochecklist('set', values, clearAll=false)`
+
+| Variable | Type | Default | Description |
+| -------- | ---- | ------- | ----------- |
+| values | string[] | | Array of values to set |
+| clearAll | boolean | false | Whether to deselect all items when set new values or not |
+
+
+###settings
+Change the current settings with an JSON. Some visual settings can't be changed.
+
+* Example: `list.jAutochecklist('settings', json)`
+
+| Variable | Type | Default | Description |
+| -------- | ---- | ------- | ----------- |
+| json | object | | An JSON object container new settings |
+
+###unset
+Deselect a set of values. 
+
+* Example: `list.jAutochecklist('unset', values)`
+
+| Variable | Type | Default | Description |
+| -------- | ---- | ------- | ----------- |
+| values | string[] | | Array of values to unset |
+
+###update
+Assuming you change the state of the hidden checkbox, use this method to update the list and the popup.
+
+
+###widget
+Return object elements that construct the list.
 
 
 ***
