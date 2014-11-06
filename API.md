@@ -650,12 +650,27 @@ Event triggered when clicking on the "remove all" button. Return `false` will ig
 ***
 
 #Methods
+Syntax: `$('#list').jAutochecklist(methodName, [param1, param2, ...])`
+
+###buildFromJSON
+
+###close
+###count
+###deselectAll
+###destroy
+###disable
+###enable
+###get
+###getAll
+###getText
+###getText
 
 
 ***
 
 #Data-attributes
 Some data attributes is useful when you are building the list using an `ul` list (because of HTML content support).
+
 Syntax: `data-attributeName="attributeValue"`
 
 ###data-grouptype
@@ -676,7 +691,7 @@ Set an item selected. Equivalence of attribute `selected` of a `select` list.
 ###data-value
 The value of an item. Equivalence of attribute `value` of an `option`.
 
-###data-orderlocked.
+###data-orderlocked
 Make the order of the list **locked**. Used to lock the position of an item when the list is **ordered alphabetically**.
 
 Why? Because we want to put the option labelled, for example, _**Other**_ at the end of the list.
