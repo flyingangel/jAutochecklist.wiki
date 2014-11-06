@@ -74,13 +74,13 @@ The data source of the following chainable list will be returned by this functio
 
  * Type: `function`
  * Default: `null`
- * Prototype: `function(obj, values, nextObj){}`
+ * Prototype: `function(obj, values, nextObj)`
  
 | Variable | Type | Description |
 | -------- | ---- | ----------- |
-| obj | Object | The current list object |
+| obj | object | The current list object |
 | values | String/String[] |  The value or array of values of the current list (depends whether the list is multiple or not) |
-| nextObj| Object | The following list object |
+| nextObj| object | The following list object |
 
 
 * Example
@@ -433,13 +433,115 @@ Event triggered when scrollspy trigger on an item. Return false prevent the item
 
 * Type: `function`
 * Default: `null`
-* Prototype: `function(element){}`
+* Prototype: `function(element)`
 
 | Variable | Type | Description |
 | -------- | ---- | ----------- |
-| element | Object | The triggered list item element |
+| element | object | The triggered list item element |
 
 
+###remote
+This option is used to configure remote data. It contains the following sub-options.
+
+```javascript
+remote: {
+    cache: true,
+    delay: 0,
+    loadMoreOnScroll: false,
+    minLength: 0,
+    source: null,
+    fnPredict: null,
+    fnQuery: null
+}
+```
+
+#####cache
+Use cache for found data. Should be disabled when [loadMoreOnScroll](#loadMoreOnScroll) is enable.
+
+* Type: `boolean`
+* Default: `true`
+
+#####delay
+The delay (in ms) to send query to the remote source (after typing a letter). Increase this number will reduce network traffic charge.
+
+* Type: `int`
+* Default: `0`
+
+#####loadMoreOnScroll
+When scroll down, next data will be loaded dynamically. The remote source has to filter the response data according to the parameter `text` (the search query) and `offset` (the number of items appeared on the list) which are sent with every request (see [fnQuery](#fnQuery))
+
+* Type: `boolean`
+* Default: `false`
+
+#####minLength
+The minimum length of the text before sending query to the remote source.
+
+* Type: `int`
+* Default: `0`
+
+#####source
+Source of data to fetch if [fnQuery](#fnQuery) isn't defined. The source must return JSON data. The server must response the following [JSON format](#JSON-format).
+
+* Type: `string`
+* Default: `null`
+* Example: `urlOfData.json`
+
+#####fnPredict
+Custom function that handle word suggestion. By default, suggestion is already handled by the plugin.
+For cross-domain, you'll need to use JSONP. If JSONP is not available, you can use a server as a proxy.
+
+* Type: `function`
+* Default: `null`
+* Prototype: `function(text, input, callback)`
+
+| Variable | Type | Description |
+| -------- | ---- | ----------- |
+| text | string | The typing search text |
+| input | object | The search input field object |
+| callback | function | Callback function that must be called to trigger the word suggestion |
+
+* Example:
+
+```javascript
+fnPredict: function(text, input, callback){
+    $.getJSON('myCustomPrediction.php', {
+        text: text
+    }, function(suggest){
+        callback(text, input, suggest);
+    });
+}                   
+```
+
+#####fnQuery
+Custom function that handle search query to populate the list. This will override the source option.
+The server must response the following [JSON format](#JSON-format).
+
+* Type: `function`
+* Default: `null`
+* Prototype: `function(obj, text, offset, callback)`
+
+| Variable | Type | Description |
+| -------- | ---- | ----------- |
+| obj | object | The current list object |
+| text | string | The typing search text |
+| offset | int | The offset position of the result (number items currently on the list) |
+| callback | function | Callback function that must be called to trigger the word suggestion |
+
+* Example:
+
+```javascript
+fnQuery: function(obj, text, offset, callback){
+    $.getJSON('request.php', {
+        text: text,
+        offset: offset
+    }, function(json){
+        //the 4th parameter (boolean) indicates that new items should be added instead of replacing the current items
+        callback(obj, json, true, offset > 0);
+    });
+}                      
+```
+
+#JSON format
 
 
 #Events
