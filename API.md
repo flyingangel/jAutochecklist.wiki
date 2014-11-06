@@ -1,28 +1,27 @@
-#Options
-There are 2 ways to configure jAutochecklist options :
+#Config
+There are 2 ways to configure jAutochecklist.
 
 #####Via Javascript
-By passing an JSON object to the parameter when initialize.
+By passing an JSON object to the parameter when initialize. See list of [Options](#options)
 
 ```javascript
 $('.list').jAutochecklist({
-	'width': 200,
+    'width': 200,
     'multiple': true,
     ...
 });
 ```
 
 #####Via data-attribute
-Data attributes can be used for quick configuration and override the javascript configuration.
+Data attributes can be used for quick configuration and override the javascript configuration. See [Data-attributes](#data-attributes)
 
 ```html
 <select data-json='{"width":300}' multiple></select>
 ```
 
+***
 
-----------
-
-
+#Options
 Here is a complete list of options :
 
 ###absolutePosition
@@ -126,7 +125,7 @@ Support dynamic position for list at the bottom corner of the screen. List at co
 * Default: `false`
 
 ###fallback
-Support fallback value. Empty data will be send to the server even if an item is not selected. See [defaultFallbackValue](#defaultFallbackValue)
+Support fallback value. Empty data will be send to the server even if an item is not selected. See [defaultFallbackValue](#defaultfallbackvalue)
 
 * Type: `boolean`
 * Default: `false`
@@ -208,7 +207,7 @@ All themes are deactivated by default for performance reason. You need to activa
 * Example: `bootstrap`
 
 ###uniqueValue
-Item with the same text cannot be selected more than one. Note that the value depends on the [showValue](#showValue) setting.
+Item with the same text cannot be selected more than one. Note that the value depends on the [showValue](#showvalue) setting.
 
 * Type: `boolean`
 * Default: `false`
@@ -238,7 +237,7 @@ Show logo instead of item value/text. The logo of an item is defined by an image
 * Default: `false`
 
 ###popupGroupValue
-Whether to group items with the same value/text or not. The value depends on the [showValue](#showValue) setting.
+Whether to group items with the same value/text or not. The value depends on the [showValue](#showvalue) setting.
 
 * Type: `boolean`
 * Default: `false`
@@ -337,19 +336,19 @@ autocompleteStyle: {
 }
 ```
 
-#####autocomplete.enable
+####autocomplete.enable
 Programmatically enable the autocomplete style. It can also be enabled by adding the class `autocomplete-style`
 
 * Type: `boolean`
 * Default: `false`
 
-#####autocomplete.separator
+####autocomplete.separator
 Trigger word search after the user type these characters.
 
 * Type: `string`
 * Default: ` ;.,?!;/()&<>|`
 
-#####autocomplete.minLength
+####autocomplete.minLength
 The minimum length of the word to trigger autocomplete search.
 
 * Type: `int`
@@ -373,62 +372,62 @@ menuStyle: {
 }
 ```
 
-#####menuStyle.enable
+####menuStyle.enable
 Programmatically enable the menu style. It can also be enabled by adding the class `menustyle-style`.
 Menu style is used to display a menu-like list.
 
 * Type: `boolean`
 * Default: `false`
 
-#####menuStyle.search
+####menuStyle.search
 Display the search zone.
 
 * Type: `boolean`
 * Default: `true`
 
-#####menuStyle.fixedPosition
+####menuStyle.fixedPosition
 Use fixed position.
 
 * Type: `boolean`
 * Default: `false`
 
-#####menuStyle.fixedPositionContainer
+####menuStyle.fixedPositionContainer
 The element container used to compare the position of the list.
 
 * Type: `selector`
 * Default: `window`
 
-#####menuStyle.fixedPositionOffsetTop
+####menuStyle.fixedPositionOffsetTop
 Offset top of a fixed positioned menu when scrolling.
 
 * Type: `int`
 * Default: `20`
 
-#####menuStyle.scrollSpyContainer
+####menuStyle.scrollSpyContainer
 The element which is scrolled.
 
 * Type: `selector`
 * Default: `window`
 
-#####menuStyle.scrollSpyAnimationDuration
+####menuStyle.scrollSpyAnimationDuration
 The duration of scrolling animation.
 
 * Type: `int`
 * Default: `500`
 
-#####menuStyle.scrollSpyOffsetTop
+####menuStyle.scrollSpyOffsetTop
 Offset top from which coordinate the element is considered active.
 
 * Type: `int`
 * Default: `20`
 
-#####menuStyle.scrollSpyOffsetTop
+####menuStyle.scrollSpyOffsetTop
 Item with the same text cannot be selected more than one.
 
 * Type: `int`
 * Default: `20`
 
-#####menuStyle.onScrollSpyActivate
+####menuStyle.onScrollSpyActivate
 Event triggered when scrollspy trigger on an item. Return false prevent the item from being selected.
 
 * Type: `function`
@@ -455,38 +454,38 @@ remote: {
 }
 ```
 
-#####cache
-Use cache for found data. Should be disabled when [loadMoreOnScroll](#loadMoreOnScroll) is enable.
+####remote.cache
+Use cache for found data. Should be disabled when [loadMoreOnScroll](#remoteloadmoremnmcroll) is enable.
 
 * Type: `boolean`
 * Default: `true`
 
-#####delay
+####remote.delay
 The delay (in ms) to send query to the remote source (after typing a letter). Increase this number will reduce network traffic charge.
 
 * Type: `int`
 * Default: `0`
 
-#####loadMoreOnScroll
-When scroll down, next data will be loaded dynamically. The remote source has to filter the response data according to the parameter `text` (the search query) and `offset` (the number of items appeared on the list) which are sent with every request (see [fnQuery](#fnQuery))
+####remote.loadMoreOnScroll
+When scroll down, next data will be loaded dynamically. The remote source has to filter the response data according to the parameter `text` (the search query) and `offset` (the number of items appeared on the list) which are sent with every request (see [fnQuery](#remotefnquery))
 
 * Type: `boolean`
 * Default: `false`
 
-#####minLength
+####remote.minLength
 The minimum length of the text before sending query to the remote source.
 
 * Type: `int`
 * Default: `0`
 
-#####source
-Source of data to fetch if [fnQuery](#fnQuery) isn't defined. The source must return JSON data. The server must response the following [JSON format](#JSON-format).
+####remote.source
+Source of data to fetch if [fnQuery](#remotefnquery) isn't defined. The source must return JSON data. The server must response the following [JSON format](#json-format).
 
 * Type: `string`
 * Default: `null`
 * Example: `urlOfData.json`
 
-#####fnPredict
+####remote.fnPredict
 Custom function that handle word suggestion. By default, suggestion is already handled by the plugin.
 For cross-domain, you'll need to use JSONP. If JSONP is not available, you can use a server as a proxy.
 
@@ -512,9 +511,9 @@ fnPredict: function(text, input, callback){
 }                   
 ```
 
-#####fnQuery
+####remote.fnQuery
 Custom function that handle search query to populate the list. This will override the source option.
-The server must response the following [JSON format](#JSON-format).
+The server must response the following [JSON format](#json-format).
 
 * Type: `function`
 * Default: `null`
@@ -542,12 +541,168 @@ fnQuery: function(obj, text, offset, callback){
 ```
 
 #JSON format
+Here is the structure of JSON that the list can accept.
 
+######Format 1: json full format (html & val are required, other optional)
+
+```javascript
+{
+    className: string   //append this classname to the item
+    groupType: int      //type of the group
+    html: string        //the html content of this item
+    isChild: boolean    //is this item a child of a group
+    isGroup: boolean    //is this item a group
+    level: null | int   //level of group, use to create subgroups
+    locked: boolean     //is this item locked
+    selected: boolean   //item selected or not
+    style: string       //apply an attribute style
+    val: string | int    //the value of this item
+}
+```
+
+######Format 2: key-value pair
+
+```javascript
+{
+    "key1": "value1",
+    "key2": "value",
+    ...
+}
+```
+
+######Format 3: array without value
+
+```javascript
+["value1", "value2", ...]
+```
+
+
+***
 
 #Events
 
+The following natif javascript events are ported to the rendered list : `change`, `blur`, `focus`.
+
+Here are jAutochecklist specific events that should be defined in the config :
+
 ###onClose
-The class selector of a child.
+Event triggered when the list is closed. Return `false` will prevent the list from closing.
 
 * Type: `function`
 * Default: `null`
+* Prototype: `function(vals, valBefore, changed)`
+
+| Variable | Type | Description |
+| -------- | ---- | ----------- |
+| vals | string[] | Array of selected values |
+| valBefore | string[] | Array of selected values at opening of the list |
+| changed | boolean | True if the list is changed |
+
+
+###onInit
+Event triggered right after initialization of the list.
+
+* Type: `function`
+* Default: `null`
+* Prototype: `function()`
+
+
+###onItemClick
+Event triggered when an item is clicked. Return `false` prevent that item from being selected.
+
+* Type: `function`
+* Default: `null`
+* Prototype: `function(value, item, valBefore, valAfter)`
+
+| Variable | Type | Description |
+| -------- | ---- | ----------- |
+| value | string | The selected value |
+| item | object | The selected list item object |
+| valBefore | string[] | List of values before selection |
+| valAfter | string[] | List of values after selection |
+
+
+###onOpen
+Event triggered when the list is opened. Return `false` prevent the list from opening.
+
+* Type: `function`
+* Default: `null`
+* Prototype: `function(values)`
+
+| Variable | Type | Description |
+| -------- | ---- | ----------- |
+| values | string[] | List of selected values |
+
+
+###onRemoveAll
+Event triggered when clicking on the "remove all" button. Return `false` will ignore this operation.
+
+* Type: `function`
+* Default: `null`
+* Prototype: `function(button, values)`
+
+| Variable | Type | Description |
+| -------- | ---- | ----------- |
+| button | object | The remove all button object |
+| values | string[] | List of selected values before removing all |
+
+
+***
+
+#Methods
+
+
+***
+
+#Data-attributes
+Some data attributes is useful when you are building the list using an `ul` list (because of HTML content support).
+Syntax: `data-attributeName="attributeValue"`
+
+###data-grouptype
+Set the group type for the current group item, override the global group type setting. See [groupType](#grouptype)
+
+###data-json
+Passing a list of config through data attribute and merge with the global setting.
+
+###data-locked
+Make the list item "locked". A locked item is almost the same as a disabled item. You can still pre-select it, send it to the server but cannot select/deselect it (prevent user interaction).
+
+###data-name
+The name of the list. Equivalence of attribute `name` of a `select` list.
+
+###data-selected
+Set an item selected. Equivalence of attribute `selected` of a `select` list.
+
+###data-value
+The value of an item. Equivalence of attribute `value` of an `option`.
+
+###data-orderlocked.
+Make the order of the list **locked**. Used to lock the position of an item when the list is **ordered alphabetically**.
+
+Why? Because we want to put the option labelled, for example, _**Other**_ at the end of the list.
+
+
+######All-in-one example
+
+```html
+<ul class="list" data-name="myList" data-json='{"width": 400}'>
+    <li data-value="1" data-selected="1">Item</li>
+    <li data-value="2" data-locked="1">Item</li>
+    <li class="group" data-grouptype="0">Group</li>
+    <li class="child">Child</li>
+    <li data-orderlocked="1">Other</li>
+</ul>
+```
+
+_The equivalence_
+
+```html
+<select class="list" name="myList" data-json='{"width": 400}' multiple>
+    <option value="1" selected>Item</option>
+    <option value="2" disabled>Item</option>
+    <optgroup label="Group">
+        <option>Child</option>
+    </optgroup>
+    <option data-orderlocked="1">Other</option>
+</select>
+```
