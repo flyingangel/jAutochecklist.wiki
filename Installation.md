@@ -34,4 +34,4 @@ You can start to run Grunt task file (assuming your Grunt is installed).
 Source code are in `/src/` and builds are in `/build/`.
 
 
-###[Setup the plugin](https://github.com/flyingangel/jAutochecklist/wiki/Setup)
+#[Setup the plugin](https://github.com/flyingangel/jAutochecklist/wiki/Setup)
