@@ -34,6 +34,6 @@ You can also use an UL list, which is convenient if you want to add html element
 ```
 
 ***
-Check out the API for more options.
+Check out the [API](https://github.com/flyingangel/jAutochecklist/wiki/API) for more options.
 
-Check out the demo page for more demos and more explainations.
+Check out the [Demo page](https://github.com/flyingangel/jAutochecklist/wiki/Demo) for more demos and more explanations.
