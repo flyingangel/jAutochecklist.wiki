@@ -1,0 +1,1 @@
+Demos are available at [http://iflyingangel.com/project/jAutochecklist/demo](http://iflyingangel.com/project/jAutochecklist/demo)
