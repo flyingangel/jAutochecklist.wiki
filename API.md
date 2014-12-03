@@ -151,7 +151,7 @@ Label style will look just as like a simple text, but you can click on it to cho
 * Default: `false`
 
 ###listWidth
-The size of the list (the one which is opened). If set to null, the list will have the same size as the list box.
+The size of the list (the one which is opened). If set to `null`, the list will have the same size as the list box. If set to `auto`, the width will be stretched according to the size of the content.
 
 * Type: `int`
 * Default: `null`
@@ -219,7 +219,7 @@ Whether to update the original list or not when the rendered list changes.
 * Default: `false`
 
 ###width
-Width of the list box.
+Width of the list box. If set to `null`, the width will be the same as the original list.
 
 * Type: `int`
 * Default: `200`
