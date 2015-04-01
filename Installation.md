@@ -33,5 +33,7 @@ You can start to run Grunt task file (assuming your Grunt is installed).
 
 Source code are in `/src/` and builds are in `/build/`.
 
+Note that `npm` and `grunt` commands have to exist in the environment variable $PATH
+
 
 #[Setup the plugin](https://github.com/flyingangel/jAutochecklist/wiki/Setup)
