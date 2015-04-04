@@ -546,6 +546,41 @@ fnQuery: function(obj, text, offset, callback){
 }                      
 ```
 
+
+###widget
+Widget is used to attach custom HTML into the list, at the bottom of the list.
+
+```javascript
+widget: {
+    source,
+    onInputChange,
+    onValidate
+}
+```
+
+####widget.source
+The HTML source to attach to the list. If function, accept the 1st parameter as the list object
+
+* Type: `selector | DOM | jQuery Object | function`
+* Default: `null`
+* Example: `#target`, `document.getElementById('target')`, `$('#target')`, `function(){ return ... }`
+
+####widget.onInputChange
+Event triggered when an input inside the widget is changed. Accept the 1st parameter as the list object
+
+* Type: `function`
+* Default: `null`
+* Prototype: `function(obj)`
+
+
+####widget.onValidate
+Event triggered when the validate button inside the widget is clicked. Accept the 1st parameter as the list object. If return `false` the list will not be closed. The validate button takes `.trigger-close` as classname.
+
+* Type: `function`
+* Default: `null`
+* Prototype: `function(obj)`
+
+
 #JSON format
 Here is the structure of JSON that the list can accept.
 
@@ -582,39 +617,6 @@ Here is the structure of JSON that the list can accept.
 ["value1", "value2", ...]
 ```
 
-
-###widget
-Widget is used to attach custom HTML into the list, at the bottom of the list.
-
-```javascript
-widget: {
-    source,
-    onInputChange,
-    onValidate
-}
-```
-
-####widget.source
-The HTML source to attach to the list. If function, accept the 1st parameter as the list object
-
-* Type: `selector | DOM | jQuery Object | function`
-* Default: `null`
-* Example: `#target`, `document.getElementById('target')`, `$('#target')`, `function(){ return ... }`
-
-####widget.onInputChange
-Event triggered when an input inside the widget is changed. Accept the 1st parameter as the list object
-
-* Type: `function`
-* Default: `null`
-* Prototype: `function(obj)`
-
-
-####widget.onValidate
-Event triggered when the validate button inside the widget is clicked. Accept the 1st parameter as the list object. If return `false` the list will not be closed. The validate button takes `.trigger-close` as classname.
-
-* Type: `function`
-* Default: `null`
-* Prototype: `function(obj)`
 
 ***
 
