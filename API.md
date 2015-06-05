@@ -164,6 +164,12 @@ The max height of the list (the one which is opened). If set to null, the maxHei
 * Default: `null`
 * Example: `500`
 
+###logo
+Use logo. The text of the value will be used as logo. If the value begins with **img:** it will show the image instead.
+
+* Type: `boolean`
+* Default: `false`
+
 ###maxSelected
 Number of maximum selected item allowed.
 
@@ -187,6 +193,12 @@ Enable right-to-left text support.
 
 * Type: `boolean`
 * Default: `false`
+
+###search
+Enable the search functionality.
+
+* Type: `boolean`
+* Default: `true`
 
 ###showValue
 Show item values instead of its text.
