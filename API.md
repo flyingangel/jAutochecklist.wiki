@@ -1,3 +1,10 @@
+#Table of contents
+* [Config](#config)
+* [Options](#options)
+* [Events](#events)
+* [Methods](#methods)
+* [Data-attributes](#data-attributes)
+
 #Config
 There are 2 ways to configure jAutochecklist.
 
