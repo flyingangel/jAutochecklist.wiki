@@ -37,6 +37,11 @@ Convert the list into absolute position list to prevent it from being hidden whe
 * Type: `boolean`
 * Default: `false`
 
+###accessbility
+Enable accessibility support.
+
+* Type: `boolean`
+* Default: `false`
 
 ###accentInsensitive
 Make word search accent insensitive.
@@ -315,6 +320,18 @@ Text inviting to search.
 * Type: `string`
 * Default: `Type something...`
 
+###autoCollapse
+Use in conjunction with collapseGroup to auto collapse items.
+
+* Type: `boolean`
+* Default: `false`
+
+###autoExpand
+Use in conjunction with collapseGroup to auto expand items.
+
+* Type: `boolean`
+* Default: `false`
+
 ###collapseGroup
 Give the ability to expand / collapse a group. All items will be collapsed at initialization.
 
@@ -470,7 +487,10 @@ This option is used to configure remote data. It contains the following sub-opti
 ```javascript
 remote: {
     cache: true,
+    data: null,
     delay: 0,
+    filter: false,
+    forceRefresh: false,
     loadMoreOnScroll: false,
     minLength: 0,
     source: null,
@@ -485,11 +505,30 @@ Use cache for found data. Should be disabled when [loadMoreOnScroll](#remoteload
 * Type: `boolean`
 * Default: `true`
 
+####remote.data
+Additional JSON data to append to the source url when requesting the server.
+
+* Type: `string | function`
+* Default: `null`
+
 ####remote.delay
 The delay (in ms) to send query to the remote source (after typing a letter). Increase this number will reduce network traffic charge.
 
 * Type: `int`
 * Default: `0`
+
+
+####remote.filter
+Autofilter after fetching data from the remote source, it means that the client side will handle word match.
+
+* Type: `boolean`
+* Default: `false`
+
+####remote.forceRefresh
+Force refresh even if the last request is empty. By default, the list will stop trigger searching when the last request returns empty data (no more data to find).
+
+* Type: `boolean`
+* Default: `false`
 
 ####remote.loadMoreOnScroll
 When scroll down, next data will be loaded dynamically. The remote source has to filter the response data according to the parameter `text` (the search query) and `offset` (the number of items appeared on the list) which are sent with every request (see [fnQuery](#remotefnquery))
@@ -672,7 +711,7 @@ Event triggered when an item is clicked. Return `false` prevent that item from b
 
 * Type: `function`
 * Default: `null`
-* Prototype: `function(value, item, valBefore, valAfter)`
+* Prototype: `function(value, item, valBefore, valAfter, checked)`
 
 | Variable | Type | Description |
 | -------- | ---- | ----------- |
@@ -680,6 +719,7 @@ Event triggered when an item is clicked. Return `false` prevent that item from b
 | item | object | The selected list item object |
 | valBefore | string[] | List of values before selection |
 | valAfter | string[] | List of values after selection |
+| checked | boolean | The current check state |
 
 
 ###onOpen
@@ -843,11 +883,17 @@ Syntax: `data-attributeName="attributeValue"`
 ###data-grouptype
 Set the group type for the current group item, override the global group type setting. See [groupType](#grouptype)
 
+###data-info
+Use a gray text as a text helper to display info.
+
 ###data-json
 Passing a list of config through data attribute and merge with the global setting.
 
 ###data-locked
 Make the list item "locked". A locked item is almost the same as a disabled item. You can still pre-select it, send it to the server but cannot select/deselect it (prevent user interaction).
+
+###data-logo
+Use a text as a special logo.
 
 ###data-name
 The name of the list. Equivalence of attribute `name` of a `select` list.
@@ -872,6 +918,7 @@ Why? Because we want to put the option labelled, for example, _**Other**_ at the
     <li data-value="2" data-locked="1">Item</li>
     <li class="group" data-grouptype="0">Group</li>
     <li class="child">Child</li>
+    <li data-info="Some info" data-logo="L">Info</li>
     <li data-orderlocked="1">Other</li>
 </ul>
 ```
@@ -885,6 +932,7 @@ _The equivalence_
     <optgroup label="Group">
         <option>Child</option>
     </optgroup>
+    <option data-info="Some info" data-logo="L">Info</option>
     <option data-orderlocked="1">Other</option>
 </select>
 ```
