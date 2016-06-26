@@ -763,6 +763,9 @@ Build the list from a list of JSON data. See [JSON format](#json-format) for dat
 | showNoResult | boolean | true | Show text "No result found" if nothing found |
 | isAdd | boolean | false |  If true, data will be add to the end of the list instead of replacing the current list |
 
+###clearCache
+Clear the remote data cache.
+
 ###close
 Close the list.
 
@@ -816,6 +819,18 @@ Get selected text, can only get value of one instance. Return a string or array 
 
 * Return: `string | string[]`
 
+###getAllText
+Get all the text.
+
+* Return: `string[]`
+
+###getValueAndText
+Get both selected values and their text.
+
+* Return: `string[]`
+
+###getSelectedObject
+Get selected items as jQuery objects.
 
 ###open
 Open the list.
