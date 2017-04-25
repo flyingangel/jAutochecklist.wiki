@@ -1,14 +1,14 @@
-#Table of contents
+# Table of contents
 * [Config](#config)
 * [Options](#options)
 * [Events](#events)
 * [Methods](#methods)
 * [Data-attributes](#data-attributes)
 
-#Config
+# Config
 There are 2 ways to configure jAutochecklist.
 
-#####Via Javascript
+##### Via Javascript
 By passing an JSON object to the parameter when initialize. See list of [Options](#options)
 
 ```javascript
@@ -19,7 +19,7 @@ $('.list').jAutochecklist({
 });
 ```
 
-#####Via data-attribute
+##### Via data-attribute
 Data attributes can be used for quick configuration and override the javascript configuration. See [Data-attributes](#data-attributes)
 
 ```html
@@ -28,59 +28,59 @@ Data attributes can be used for quick configuration and override the javascript 
 
 ***
 
-#Options
+# Options
 Here is a complete list of options :
 
-###absolutePosition
+### absolutePosition
 Convert the list into absolute position list to prevent it from being hidden when the size of the container is limited (such as inside an popup).
 
 * Type: `boolean`
 * Default: `false`
 
-###accessbility
+### accessbility
 Enable accessibility support.
 
 * Type: `boolean`
 * Default: `false`
 
-###accentInsensitive
+### accentInsensitive
 Make word search accent insensitive.
 
 * Type: `boolean`
 * Default: `true`
 
-###allowDeselectSingleList
+### allowDeselectSingleList
 Whether to allow deselecting an item or not when the list is a single select list.
 
 * Type: `boolean`
 * Default: `true`
 
-###alphabetical
+### alphabetical
 Order the list items alphabetically.
 
 * Type: `boolean`
 * Default: `false`
 
-###animation
+### animation
 Show the list and popup with animation.
 
 * Type: `boolean`
 * Default: `true`
 
-###arrow
+### arrow
 Show / hide the arrow.
 
 * Type: `boolean`
 * Default: `true`
 
-###chainable
+### chainable
 Enable list chaining. All lists that matched this selector will be chained together.
 
 * Type: `selector`
 * Default: `null`
 * Example: `.chained-list`
 
-###chainableSource
+### chainableSource
 The data source of the following chainable list will be returned by this function. This function is triggered everytime the current list is updated.
 
  * Type: `function`
@@ -107,13 +107,13 @@ chainableSource: function(obj, values, nextObj) {
 ```
 
 
-###checkbox
+### checkbox
 Show / hide checkboxes.
 
 * Type: `boolean`
 * Default: `false`
 
-###defaultFallbackValue
+### defaultFallbackValue
 The default fallback value.
 
 We use fallback value if we want to make sure the existence of some variable instead of the emptiness when the list is empty.
@@ -130,95 +130,95 @@ So when submit the form, `$_POST["toto"]` always contains something even if the 
 * Type: `string`
 * Default: `''`
 
-###dynamicPosition
+### dynamicPosition
 Support dynamic position for list at the bottom corner of the screen. List at corner left and right top is automatically adapt.
 
 * Type: `boolean`
 * Default: `false`
 
-###fallback
+### fallback
 Support fallback value. Empty data will be send to the server even if an item is not selected. See [defaultFallbackValue](#defaultfallbackvalue)
 
 * Type: `boolean`
 * Default: `false`
 
-###firstItemSelectAll
+### firstItemSelectAll
 Set the **first item** as select all item.
 
 * Type: `boolean`
 * Default: `false`
 
-###inline
+### inline
 Using inline style. It can also be enabled by adding the class `inline-style`.
 Inline style has the list opened by default.
 
 * Type: `boolean`
 * Default: `false`
 
-###labelStyle
+### labelStyle
 Using label style. It can also be enabled by adding the class `label-style`.
 Label style will look just as like a simple text, but you can click on it to choose different text!
 
 * Type: `boolean`
 * Default: `false`
 
-###listWidth
+### listWidth
 The size of the list (the one which is opened). If set to `null`, the list will have the same size as the list box. If set to `auto`, the width will be stretched according to the size of the content.
 
 * Type: `int`
 * Default: `null`
 * Example: `200`
 
-###listMaxHeight
+### listMaxHeight
 The max height of the list (the one which is opened). If set to null, the maxHeight defined by the CSS is used.
 
 * Type: `int`
 * Default: `null`
 * Example: `500`
 
-###logo
+### logo
 Use logo. The text of the value will be used as logo. If the value begins with **img:** it will show the image instead.
 
 * Type: `boolean`
 * Default: `false`
 
-###maxSelected
+### maxSelected
 Number of maximum selected item allowed.
 
 * Type: `int`
 * Default: `null`
 
-###multiple
+### multiple
 Render a list single or multiple. Set the type programmatically, otherwise the plugin will search for the existence of the variable `multiple`
 
 * Type: `boolean`
 * Default: `true`
 
-###openOnHover
+### openOnHover
 Open the list on mouse over (as well as for closing).
 
 * Type: `boolean`
 * Default: `false`
 
-###rtl
+### rtl
 Enable right-to-left text support.
 
 * Type: `boolean`
 * Default: `false`
 
-###search
+### search
 Enable the search functionality.
 
 * Type: `boolean`
 * Default: `true`
 
-###showValue
+### showValue
 Show item values instead of its text.
 
 * Type: `boolean`
 * Default: `false`
 
-###theme
+### theme
 Use a theme. First you need to add a line in `theme.css`
 
 `@import url(theme/custom.css)`
@@ -230,127 +230,127 @@ All themes are deactivated by default for performance reason. You need to activa
 * Default: `null`
 * Example: `bootstrap`
 
-###uniqueValue
+### uniqueValue
 Item with the same text cannot be selected more than one. Note that the value depends on the [showValue](#showvalue) setting.
 
 * Type: `boolean`
 * Default: `false`
 
-###updateOriginal
+### updateOriginal
 Whether to update the original list or not when the rendered list changes.
 
 * Type: `boolean`
 * Default: `false`
 
-###width
+### width
 Width of the list box. If set to `null`, the width will be the same as the original list.
 
 * Type: `int`
 * Default: `200`
 
-###popup
+### popup
 Show / hide popup.
 
 * Type: `boolean`
 * Default: `true`
 
-###popupLogoAsValue
+### popupLogoAsValue
 Show logo instead of item value/text. The logo of an item is defined by an image with `.logo` class inside that item.
 
 * Type: `boolean`
 * Default: `false`
 
-###popupGroupValue
+### popupGroupValue
 Whether to group items with the same value/text or not. The value depends on the [showValue](#showvalue) setting.
 
 * Type: `boolean`
 * Default: `false`
 
-###popupMaxItem
+### popupMaxItem
 Maximum number of items on popup.
 
 * Type: `int`
 * Default: `10`
 
-###popupSizeDelta
+### popupSizeDelta
 The width of the popup will be added by this value.
 
 * Type: `int`
 * Default: `100`
 
-###textAllSelected
+### textAllSelected
 Text when all items are selected.
 
 * Type: `string`
 * Default: `All`
 
-###textClose
+### textClose
 Text message in mobile-style to close the list.
 
 * Type: `string`
 * Default: `Done`
 
-###textCloseMatch
+### textCloseMatch
 Text when found a close match, `{0}` will be replaced by a word.
 
 * Type: `string`
 * Default: `Did you mean "{0}" ?`
 
-###textEmpty
+### textEmpty
 The default text when the list is empty.
 
 * Type: `string`
 * Default: `Please select...`
 
-###textMoreItem
+### textMoreItem
 Text on popup when there are too much items. `{0}` will be replaced by a number.
 
 * Type: `string`
 * Default: `and {0} more...`
 
-###textNoResult
+### textNoResult
 Text when no result found.
 
 * Type: `string`
 * Default: `No result found...`
 
-###textSearch
+### textSearch
 Text inviting to search.
 
 * Type: `string`
 * Default: `Type something...`
 
-###autoCollapse
+### autoCollapse
 Use in conjunction with collapseGroup to auto collapse items.
 
 * Type: `boolean`
 * Default: `false`
 
-###autoExpand
+### autoExpand
 Use in conjunction with collapseGroup to auto expand items.
 
 * Type: `boolean`
 * Default: `false`
 
-###collapseGroup
+### collapseGroup
 Give the ability to expand / collapse a group. All items will be collapsed at initialization.
 
 * Type: `boolean`
 * Default: `false`
 
-###selectorGroup
+### selectorGroup
 The class selector of a group.
 
 * Type: `string`
 * Default: `group`
 
-###selectorChild
+### selectorChild
 The class selector of a child.
 
 * Type: `string`
 * Default: `child`
 
-###groupType
+### groupType
 Global setting of type of the groups. The data attribute `data-groupType` can be used to set the type of each group individually The type can take the following values :
 
 | Value | Description |
@@ -367,7 +367,7 @@ Global setting of type of the groups. The data attribute `data-groupType` can be
  - Default: `0`
 
 
-###autocompleteStyle
+### autocompleteStyle
 Autocomplete style transforms your list into an input field with word autocomplete feature. It contains the following sub-options
 
 ```javascript
@@ -378,26 +378,26 @@ autocompleteStyle: {
 }
 ```
 
-####autocomplete.enable
+#### autocomplete.enable
 Programmatically enable the autocomplete style. It can also be enabled by adding the class `autocomplete-style`
 
 * Type: `boolean`
 * Default: `false`
 
-####autocomplete.separator
+#### autocomplete.separator
 Trigger word search after the user type these characters.
 
 * Type: `string`
 * Default: ` ;.,?!;/()&<>|`
 
-####autocomplete.minLength
+#### autocomplete.minLength
 The minimum length of the word to trigger autocomplete search.
 
 * Type: `int`
 * Default: `3`
 
 
-###menuStyle
+### menuStyle
 Menu style is to create a menu with search functionality and auto-scroll (scrollSpy). It contains the following sub-options.
 
 ```javascript
@@ -414,62 +414,62 @@ menuStyle: {
 }
 ```
 
-####menuStyle.enable
+#### menuStyle.enable
 Programmatically enable the menu style. It can also be enabled by adding the class `menustyle-style`.
 Menu style is used to display a menu-like list.
 
 * Type: `boolean`
 * Default: `false`
 
-####menuStyle.search
+#### menuStyle.search
 Display the search zone.
 
 * Type: `boolean`
 * Default: `true`
 
-####menuStyle.fixedPosition
+#### menuStyle.fixedPosition
 Use fixed position.
 
 * Type: `boolean`
 * Default: `false`
 
-####menuStyle.fixedPositionContainer
+#### menuStyle.fixedPositionContainer
 The element container used to compare the position of the list.
 
 * Type: `selector`
 * Default: `window`
 
-####menuStyle.fixedPositionOffsetTop
+#### menuStyle.fixedPositionOffsetTop
 Offset top of a fixed positioned menu when scrolling.
 
 * Type: `int`
 * Default: `20`
 
-####menuStyle.scrollSpyContainer
+#### menuStyle.scrollSpyContainer
 The element which is scrolled.
 
 * Type: `selector`
 * Default: `window`
 
-####menuStyle.scrollSpyAnimationDuration
+#### menuStyle.scrollSpyAnimationDuration
 The duration of scrolling animation.
 
 * Type: `int`
 * Default: `500`
 
-####menuStyle.scrollSpyOffsetTop
+#### menuStyle.scrollSpyOffsetTop
 Offset top from which coordinate the element is considered active.
 
 * Type: `int`
 * Default: `20`
 
-####menuStyle.scrollSpyOffsetTop
+#### menuStyle.scrollSpyOffsetTop
 Item with the same text cannot be selected more than one.
 
 * Type: `int`
 * Default: `20`
 
-####menuStyle.onScrollSpyActivate
+#### menuStyle.onScrollSpyActivate
 Event triggered when scrollspy trigger on an item. Return false prevent the item from being selected.
 
 * Type: `function`
@@ -481,7 +481,7 @@ Event triggered when scrollspy trigger on an item. Return false prevent the item
 | element | object | The triggered list item element |
 
 
-###remote
+### remote
 This option is used to configure remote data. It contains the following sub-options.
 
 ```javascript
@@ -499,57 +499,57 @@ remote: {
 }
 ```
 
-####remote.cache
+#### remote.cache
 Use cache for found data. Should be disabled when [loadMoreOnScroll](#remoteloadmoremnmcroll) is enable.
 
 * Type: `boolean`
 * Default: `true`
 
-####remote.data
+#### remote.data
 Additional JSON data to append to the source url when requesting the server.
 
 * Type: `string | function`
 * Default: `null`
 
-####remote.delay
+#### remote.delay
 The delay (in ms) to send query to the remote source (after typing a letter). Increase this number will reduce network traffic charge.
 
 * Type: `int`
 * Default: `0`
 
 
-####remote.filter
+#### remote.filter
 Autofilter after fetching data from the remote source, it means that the client side will handle word match.
 
 * Type: `boolean`
 * Default: `false`
 
-####remote.forceRefresh
+#### remote.forceRefresh
 Force refresh even if the last request is empty. By default, the list will stop trigger searching when the last request returns empty data (no more data to find).
 
 * Type: `boolean`
 * Default: `false`
 
-####remote.loadMoreOnScroll
+#### remote.loadMoreOnScroll
 When scroll down, next data will be loaded dynamically. The remote source has to filter the response data according to the parameter `text` (the search query) and `offset` (the number of items appeared on the list) which are sent with every request (see [fnQuery](#remotefnquery))
 
 * Type: `boolean`
 * Default: `false`
 
-####remote.minLength
+#### remote.minLength
 The minimum length of the text before sending query to the remote source.
 
 * Type: `int`
 * Default: `0`
 
-####remote.source
+#### remote.source
 Source of data to fetch if [fnQuery](#remotefnquery) isn't defined. The source must return JSON data. The server must response the following [JSON format](#json-format).
 
 * Type: `string`
 * Default: `null`
 * Example: `urlOfData.json`
 
-####remote.fnPredict
+#### remote.fnPredict
 Custom function that handle word suggestion. By default, suggestion is already handled by the plugin.
 For cross-domain, you'll need to use JSONP. If JSONP is not available, you can use a server as a proxy.
 
@@ -575,7 +575,7 @@ fnPredict: function(text, input, callback){
 }                   
 ```
 
-####remote.fnQuery
+#### remote.fnQuery
 Custom function that handle search query to populate the list. This will override the source option.
 The server must response the following [JSON format](#json-format).
 
@@ -605,7 +605,7 @@ fnQuery: function(obj, text, offset, callback){
 ```
 
 
-###widget
+### widget
 Widget is used to attach custom HTML into the list, at the bottom of the list.
 
 ```javascript
@@ -616,14 +616,14 @@ widget: {
 }
 ```
 
-####widget.source
+#### widget.source
 The HTML source to attach to the list. If function, accept the 1st parameter as the list object
 
 * Type: `selector | DOM | jQuery Object | function`
 * Default: `null`
 * Example: `#target`, `document.getElementById('target')`, `$('#target')`, `function(){ return ... }`
 
-####widget.onInputChange
+#### widget.onInputChange
 Event triggered when an input inside the widget is changed. Accept the 1st parameter as the list object
 
 * Type: `function`
@@ -631,7 +631,7 @@ Event triggered when an input inside the widget is changed. Accept the 1st param
 * Prototype: `function(obj)`
 
 
-####widget.onValidate
+#### widget.onValidate
 Event triggered when the validate button inside the widget is clicked. Accept the 1st parameter as the list object. If return `false` the list will not be closed. The validate button takes `.trigger-close` as classname.
 
 * Type: `function`
@@ -639,10 +639,10 @@ Event triggered when the validate button inside the widget is clicked. Accept th
 * Prototype: `function(obj)`
 
 
-#JSON format
+# JSON format
 Here is the structure of JSON that the list can accept.
 
-######Format 1: json full format (html & val are required, other optional)
+###### Format 1: json full format (html & val are required, other optional)
 
 ```javascript
 {
@@ -659,7 +659,7 @@ Here is the structure of JSON that the list can accept.
 }
 ```
 
-######Format 2: key-value pair
+###### Format 2: key-value pair
 
 ```javascript
 {
@@ -669,7 +669,7 @@ Here is the structure of JSON that the list can accept.
 }
 ```
 
-######Format 3: array without value
+###### Format 3: array without value
 
 ```javascript
 ["value1", "value2", ...]
@@ -678,13 +678,13 @@ Here is the structure of JSON that the list can accept.
 
 ***
 
-#Events
+# Events
 
 The following natif javascript events are ported to the rendered list : `change`, `blur`, `focus`.
 
 Here are jAutochecklist specific events that should be defined in the config :
 
-###onClose
+### onClose
 Event triggered when the list is closed. Return `false` will prevent the list from closing.
 
 * Type: `function`
@@ -698,7 +698,7 @@ Event triggered when the list is closed. Return `false` will prevent the list fr
 | changed | boolean | True if the list is changed |
 
 
-###onInit
+### onInit
 Event triggered right after initialization of the list.
 
 * Type: `function`
@@ -706,7 +706,7 @@ Event triggered right after initialization of the list.
 * Prototype: `function()`
 
 
-###onItemClick
+### onItemClick
 Event triggered when an item is clicked. Return `false` prevent that item from being selected.
 
 * Type: `function`
@@ -722,7 +722,7 @@ Event triggered when an item is clicked. Return `false` prevent that item from b
 | checked | boolean | The current check state |
 
 
-###onOpen
+### onOpen
 Event triggered when the list is opened. Return `false` prevent the list from opening.
 
 * Type: `function`
@@ -734,7 +734,7 @@ Event triggered when the list is opened. Return `false` prevent the list from op
 | values | string[] | List of selected values |
 
 
-###onRemoveAll
+### onRemoveAll
 Event triggered when clicking on the "remove all" button. Return `false` will ignore this operation.
 
 * Type: `function`
@@ -749,10 +749,10 @@ Event triggered when clicking on the "remove all" button. Return `false` will ig
 
 ***
 
-#Methods
+# Methods
 Syntax: `list.jAutochecklist(methodName, [param1, param2, ...])`
 
-###buildFromJSON
+### buildFromJSON
 Build the list from a list of JSON data. See [JSON format](#json-format) for data structure of JSON.
 
 * Example: `list.jAutochecklist('buildFromJSON', json, showNoResult=true, isAdd=false)`
@@ -763,27 +763,27 @@ Build the list from a list of JSON data. See [JSON format](#json-format) for dat
 | showNoResult | boolean | true | Show text "No result found" if nothing found |
 | isAdd | boolean | false |  If true, data will be add to the end of the list instead of replacing the current list |
 
-###clearCache
+### clearCache
 Clear the remote data cache.
 
-###close
+### close
 Close the list.
 
 
-###count
+### count
 Count selected item, can only count one instance.
 
 * Return: `int`
 
 
-###deselectAll
+### deselectAll
 Deselect all items.
 
 
-###destroy
+### destroy
 Destroy the list to revert back to the original list.
 
-###disable
+### disable
 Disable the list. If second parameter is set, disable only the list items that match the values.
 
 * Example: `list.jAutochecklist('disable', vals=undefined)`
@@ -793,7 +793,7 @@ Disable the list. If second parameter is set, disable only the list items that m
 | vals| string[] | undefined | List of values |
 
 
-###enable
+### enable
 Enable the list. If second parameter is set, enable only the list items that match the values.
 
 * Example: `list.jAutochecklist('enable', vals=undefined)`
@@ -802,40 +802,40 @@ Enable the list. If second parameter is set, enable only the list items that mat
 | -------- | ---- | ------- | ----------- |
 | vals| string[] | undefined | List of values |
 
-###get
+### get
 Get selected values, can only get value of one instance. Return a string or array of string depends on the type **multiple** of the list.
 
 * Return: `string | string[]`
 
 
-###getAll
+### getAll
 Get all values (including not selected items).
 
 * Return: `string[]`
 
 
-###getText
+### getText
 Get selected text, can only get value of one instance. Return a string or array of string depends on the type **multiple** of the list.
 
 * Return: `string | string[]`
 
-###getAllText
+### getAllText
 Get all the text.
 
 * Return: `string[]`
 
-###getValueAndText
+### getValueAndText
 Get both selected values and their text.
 
 * Return: `string[]`
 
-###getSelectedObject
+### getSelectedObject
 Get selected items as jQuery objects.
 
-###open
+### open
 Open the list.
 
-###refresh
+### refresh
 Refresh the list in case you add/remove the list item manually using javascript.
 
 * Example: `list.jAutochecklist('refresh', totalRefresh=false)`
@@ -844,14 +844,14 @@ Refresh the list in case you add/remove the list item manually using javascript.
 | -------- | ---- | ------- | ----------- |
 | totalRefresh | boolean | false | If true, use the original list as reference instead of the rendered list; it's equivalent of destroying then rebuilding the list |
 
-###refreshPosition
+### refreshPosition
 Use in conjunction with [absolutePosition](#absoluteposition) to refresh position of the list to prevent some visual bug. By default this refresh functionality is attached to the document when it is scrolled. By if the list is inside a popup for example or the scrolling element is not the document, then you have to manually attach a scroll event and trigger this method.
 
-###selectAll
+### selectAll
 Select all items.
 
 
-###set
+### set
 Select a set of values.
 
 * Example: `list.jAutochecklist('set', values, clearAll=false)`
@@ -862,7 +862,7 @@ Select a set of values.
 | clearAll | boolean | false | Whether to deselect all items when set new values or not |
 
 
-###settings
+### settings
 Change the current settings with an JSON. Some visual settings can't be changed.
 
 * Example: `list.jAutochecklist('settings', json)`
@@ -871,7 +871,7 @@ Change the current settings with an JSON. Some visual settings can't be changed.
 | -------- | ---- | ------- | ----------- |
 | json | object | | An JSON object container new settings |
 
-###unset
+### unset
 Deselect a set of values. 
 
 * Example: `list.jAutochecklist('unset', values)`
@@ -880,52 +880,52 @@ Deselect a set of values.
 | -------- | ---- | ------- | ----------- |
 | values | string[] | | Array of values to unset |
 
-###update
+### update
 Assuming you change the state of the hidden checkbox, use this method to update the list and the popup.
 
 
-###widget
+### widget
 Return object elements that construct the list.
 
 
 ***
 
-#Data-attributes
+# Data-attributes
 Some data attributes is useful when you are building the list using an `ul` list (because of HTML content support).
 
 Syntax: `data-attributeName="attributeValue"`
 
-###data-grouptype
+### data-grouptype
 Set the group type for the current group item, override the global group type setting. See [groupType](#grouptype)
 
-###data-info
+### data-info
 Use a gray text as a text helper to display info.
 
-###data-json
+### data-json
 Passing a list of config through data attribute and merge with the global setting.
 
-###data-locked
+### data-locked
 Make the list item "locked". A locked item is almost the same as a disabled item. You can still pre-select it, send it to the server but cannot select/deselect it (prevent user interaction).
 
-###data-logo
+### data-logo
 Use a text as a special logo.
 
-###data-name
+### data-name
 The name of the list. Equivalence of attribute `name` of a `select` list.
 
-###data-selected
+### data-selected
 Set an item selected. Equivalence of attribute `selected` of a `select` list.
 
-###data-value
+### data-value
 The value of an item. Equivalence of attribute `value` of an `option`.
 
-###data-orderlocked
+### data-orderlocked
 Make the order of the list **locked**. Used to lock the position of an item when the list is **ordered alphabetically**.
 
 Why? Because we want to put the option labelled, for example, _**Other**_ at the end of the list.
 
 
-######All-in-one example
+###### All-in-one example
 
 ```html
 <ul class="list" data-name="myList" data-json='{"width": 400}'>
