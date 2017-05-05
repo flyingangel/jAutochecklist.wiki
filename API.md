@@ -1,6 +1,7 @@
 # Table of contents
 * [Config](#config)
 * [Options](#options)
+* [JSON Format](#json-format)
 * [Events](#events)
 * [Methods](#methods)
 * [Data-attributes](#data-attributes)
