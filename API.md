@@ -657,6 +657,7 @@ Here is the structure of JSON that the list can accept.
     selected: boolean   //item selected or not
     style: string       //apply an attribute style
     val: string | int    //the value of this item
+    json: JSON //a JSON string or object to pass additional data to each list item
 }
 ```
 
