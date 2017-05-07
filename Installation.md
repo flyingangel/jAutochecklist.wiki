@@ -1,4 +1,4 @@
-#Download
+# Download
 
 jAutochecklist can be downloaded in the [Release section](https://github.com/flyingangel/jAutochecklist/releases).
 
@@ -7,7 +7,7 @@ Everything you need is inside `/build/` folder. Other files are tests and uncomp
 jAutochecklist also requires [jQuery](http://jquery.com/). You are now ready to [Setup](https://github.com/flyingangel/jAutochecklist/wiki/Setup) the plugin.
 
 
-#Install using npm and bower
+# Install using npm and bower
 
 jAutochecklist is also available via [npm](https://www.npmjs.org/) and [bower](http://bower.io/) modules
 
@@ -18,7 +18,7 @@ jAutochecklist is also available via [npm](https://www.npmjs.org/) and [bower](h
 If you are new to them, check the home page of [NodeJS](http://nodejs.org/) and [Bower](http://bower.io/).
 
 
-###For developpers
+### For developpers
 Because the package has registered the dependencies. Do the following commands (inside this package) : 
 
 `bower install` To install [jQuery](http://jquery.com/) (for test purpose).
@@ -36,4 +36,4 @@ Source code are in `/src/` and builds are in `/build/`.
 Note that `npm` and `grunt` commands have to exist in the environment variable $PATH
 
 
-#[Setup the plugin](https://github.com/flyingangel/jAutochecklist/wiki/Setup)
+# [Setup the plugin](https://github.com/flyingangel/jAutochecklist/wiki/Setup)
