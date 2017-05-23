@@ -895,7 +895,10 @@ Return object elements that construct the list.
 # Data-attributes
 Some data attributes is useful when you are building the list using an `ul` list (because of HTML content support).
 
-Syntax: `data-attributeName="attributeValue"`
+Syntax: `data-attributeName="attributeValue"` _string|0|1_
+
+### data-disabled
+The disable state of the list. Equivalence of attribute `disabled` of a `select` list.
 
 ### data-grouptype
 Set the group type for the current group item, override the global group type setting. See [groupType](#grouptype)
@@ -911,6 +914,9 @@ Make the list item "locked". A locked item is almost the same as a disabled item
 
 ### data-logo
 Use a text as a special logo.
+
+### data-multiple
+Set the list as multiple or not. Equivalence of attribute `multiple` of a `select` list.
 
 ### data-name
 The name of the list. Equivalence of attribute `name` of a `select` list.
