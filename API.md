@@ -24,7 +24,10 @@ $('.list').jAutochecklist({
 Data attributes can be used for quick configuration and override the javascript configuration. See [Data-attributes](#data-attributes)
 
 ```html
-<select data-json='{"width":300}' multiple></select>
+<select class="list" data-json='{"width":300}' multiple></select>
+```
+```javascript
+$('.list').jAutochecklist();
 ```
 
 ***
@@ -335,6 +338,12 @@ Use in conjunction with collapseGroup to auto expand items.
 
 ### collapseGroup
 Give the ability to expand / collapse a group. All items will be collapsed at initialization.
+
+* Type: `boolean`
+* Default: `false`
+
+### expandOnSearch
+When an item is found and is a group item, auto expand this item. This behavior is meant for group item with value. If it's a group item without value, it's activated by default.
 
 * Type: `boolean`
 * Default: `false`
@@ -834,6 +843,8 @@ Get both selected values and their text.
 ### getSelectedObject
 Get selected items as jQuery objects.
 
+* Return: `jQuery[]`
+
 ### open
 Open the list.
 
@@ -873,6 +884,17 @@ Change the current settings with an JSON. Some visual settings can't be changed.
 | -------- | ---- | ------- | ----------- |
 | json | object | | An JSON object container new settings |
 
+
+### trigger
+Trigger an internal event (the javascript handler, not the visual effect)
+
+* Example: to trigger onClose `list.jAutochecklist('trigger', 'close')`
+
+| Variable | Type | Default | Description |
+| -------- | ---- | ------- | ----------- |
+| event | string | | The name of the event define in config |
+
+
 ### unset
 Deselect a set of values. 
 
@@ -898,31 +920,31 @@ Some data attributes is useful when you are building the list using an `ul` list
 Syntax: `data-attributeName="attributeValue"` _string|0|1_
 
 ### data-disabled
-The disable state of the list. Equivalence of attribute `disabled` of a `select` list.
+`0|1` The disable state of the list. Equivalence of attribute `disabled` of a `select` list.
 
 ### data-grouptype
-Set the group type for the current group item, override the global group type setting. See [groupType](#grouptype)
+`int` Set the group type for the current group item, override the global group type setting. See [groupType](#grouptype)
 
 ### data-info
-Use a gray text as a text helper to display info.
+`string` Use a gray text as a text helper to display info.
 
 ### data-json
-Passing a list of config through data attribute and merge with the global setting.
+`JSON` Passing a list of config through data attribute and merge with the global setting.
 
 ### data-locked
-Make the list item "locked". A locked item is almost the same as a disabled item. You can still pre-select it, send it to the server but cannot select/deselect it (prevent user interaction).
+`0|1` Make the list item "locked". A locked item is almost the same as a disabled item. You can still pre-select it, send it to the server but cannot select/deselect it (prevent user interaction).
 
 ### data-logo
-Use a text as a special logo.
+`string` Use a text as a special logo.
 
 ### data-multiple
-Set the list as multiple or not. Equivalence of attribute `multiple` of a `select` list.
+`0|1` Set the list as multiple or not. Equivalence of attribute `multiple` of a `select` list.
 
 ### data-name
-The name of the list. Equivalence of attribute `name` of a `select` list.
+`string` The name of the list. Equivalence of attribute `name` of a `select` list.
 
 ### data-selected
-Set an item selected. Equivalence of attribute `selected` of a `select` list.
+`0|1` Set an item selected. Equivalence of attribute `selected` of a `select` list.
 
 ### data-value
 The value of an item. Equivalence of attribute `value` of an `option`.
