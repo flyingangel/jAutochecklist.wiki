@@ -665,8 +665,11 @@ Here is the structure of JSON that the list can accept.
     locked: boolean     //is this item locked
     selected: boolean   //item selected or not
     style: string       //apply an attribute style
-    val: string | int    //the value of this item
-    json: JSON //a JSON string or object to pass additional data to each list item
+    val: string | int   //the value of this item
+    json: JSON          //a JSON string or object to pass additional data to each list item
+    info: string        //add an info string for this item
+    logo: string        //use this string as logo for this item
+    index: int          //set the index for this item
 }
 ```
 
