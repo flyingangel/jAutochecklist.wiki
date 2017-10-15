@@ -348,6 +348,21 @@ When an item is found and is a group item, auto expand this item. This behavior 
 * Type: `boolean`
 * Default: `false`
 
+### expandSelected
+When opening the list, auto expand the ancestors or selected items
+
+* Type: `int` (binary, mode can be combined using | or &)
+* Default: `0`
+
+| Value | Description |
+| ----- | ----------- |
+| 0 | No ancestor will be shown |
+| 1 | All ancestors will be shown |
+| 2 | The direct parent will be expanded and other ancestors will be shown (but not expanded) |
+| 4 | All ancestors will be expanded |
+| 8 | Selected item will be expanded if it's a group |
+
+
 ### selectorGroup
 The class selector of a group.
 
