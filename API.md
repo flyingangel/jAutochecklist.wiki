@@ -775,6 +775,19 @@ Event triggered when clicking on the "remove all" button. Return `false` will ig
 | button | object | The remove all button object |
 | values | string[] | List of selected values before removing all |
 
+### onSmartChange
+Trigger the same effect as onClose and onRemoveAll. It's a combination of both.
+
+* Type: `function`
+* Default: `null`
+* Prototype: `function(vals, valBefore, changed)`
+
+| Variable | Type | Description |
+| -------- | ---- | ----------- |
+| vals | string[] | Array of selected values |
+| valBefore | string[] | Array of selected values before list is changed |
+| changed | boolean | True if the list is changed |
+
 
 ***
 
