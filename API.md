@@ -134,12 +134,6 @@ So when submit the form, `$_POST["toto"]` always contains something even if the 
 * Type: `string`
 * Default: `''`
 
-### dynamicPosition
-Support dynamic position for list at the bottom corner of the screen. List at corner left and right top is automatically adapt.
-
-* Type: `boolean`
-* Default: `false`
-
 ### fallback
 Support fallback value. Empty data will be send to the server even if an item is not selected. See [defaultFallbackValue](#defaultfallbackvalue)
 
@@ -242,6 +236,18 @@ Item with the same text cannot be selected more than one. Note that the value de
 
 ### updateOriginal
 Whether to update the original list or not when the rendered list changes.
+
+* Type: `boolean`
+* Default: `false`
+
+### valueAsHTML
+Use value as HTML (the real source instead of just text)
+
+* Type: `boolean`
+* Default: `false`
+
+### valueAsLogo
+Use value as logo
 
 * Type: `boolean`
 * Default: `false`
@@ -824,6 +830,13 @@ Deselect all items.
 
 ### destroy
 Destroy the list to revert back to the original list.
+
+* Example: `list.jAutochecklist('destroy', keepOriginal=false)`
+
+| Variable | Type | Default | Description |
+| -------- | ---- | ------- | ----------- |
+| keepOriginal | boolean | false | If set to true, the original list should be keep as is, otherwise it will be updated when the plugin is destroyed |
+
 
 ### disable
 Disable the list. If second parameter is set, disable only the list items that match the values.
