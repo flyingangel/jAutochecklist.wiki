@@ -7,7 +7,7 @@ Here is the basic setup, which require you to call for the necessary CSS, JS and
     <script src="jAutochecklist.min.js"></script>
     <script>
         $(function(){
-            $("#list").jAutochecklist({ //some options here });
+            $("#list").jAutochecklist({ /*some options here*/ });
         });
     </script>
 
