@@ -27,13 +27,8 @@ Because the package has registered the dependencies. Do the following commands (
 
 You can start to run Grunt task file (assuming your Grunt is installed).
 
-`grunt verify` To check for errors in the JS files.
+`npm run verify` To check for errors in the JS files.
 
-`grunt build` To compress and build the JS and CSS files if you made a change in the source code.
-
-Source code are in `/src/` and builds are in `/build/`.
-
-Note that `npm` and `grunt` commands have to exist in the environment variable $PATH
-
+`npm run build` To compress and build the JS and CSS files if you made a change in the source code.
 
 # [Setup the plugin](https://github.com/flyingangel/jAutochecklist/wiki/Setup)
