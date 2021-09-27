@@ -904,6 +904,17 @@ Refresh the list in case you add/remove the list item manually using javascript.
 ### refreshPosition
 Use in conjunction with [absolutePosition](#absoluteposition) to refresh position of the list to prevent some visual bug. By default this refresh functionality is attached to the document when it is scrolled. By if the list is inside a popup for example or the scrolling element is not the document, then you have to manually attach a scroll event and trigger this method.
 
+### select
+Select a list item using a given jQuery list item element.
+
+* Example: `list.jAutochecklist('select', $('li.someclass'), true)`
+
+| Variable | Type | Default | Description |
+| -------- | ---- | ------- | ----------- |
+| element | jQuery |  | The element needed to be selected |
+| state | boolean |  | True if you want to select this item, false otherwise |
+| triggerEvent | boolean | false | Should this selection trigger onClick event |
+
 ### selectAll
 Select all items.
 
