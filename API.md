@@ -907,11 +907,11 @@ Use in conjunction with [absolutePosition](#absoluteposition) to refresh positio
 ### select
 Select a list item using a given jQuery list item element.
 
-* Example: `list.jAutochecklist('select', $('li.someclass'), true)`
+* Example: `list.jAutochecklist('select', element, state, triggerEvent=false)`
 
 | Variable | Type | Default | Description |
 | -------- | ---- | ------- | ----------- |
-| element | jQuery |  | The element needed to be selected |
+| element | jQuery |  | The jQuery li element needed to be selected |
 | state | boolean |  | True if you want to select this item, false otherwise |
 | triggerEvent | boolean | false | Should this selection trigger onClick event |
 
